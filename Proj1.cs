@@ -21,15 +21,13 @@ namespace Dz7
     {
         public int Number;
         public string Title;
-        public string Description;
         public string Target;
         public Employee Assigner;
 
-        public WorkTask(int number, string title, string description, string target, Employee assigner)
+        public WorkTask(int number, string title, string target, Employee assigner)
         {
             Number = number;
             Title = title;
-            Description = description;
             Target = target;
             Assigner = assigner;
         }
@@ -92,19 +90,17 @@ namespace Dz7
             management.Add(volodya);
 
             List<WorkTask> tasks = new List<WorkTask>();
-            tasks.Add(new WorkTask(1, "Настройка сети", "Проверить и настроить локальную сеть офиса", "системщики", ivanych));
-            tasks.Add(new WorkTask(2, "Ремонт сервера", "Заменить неисправный блок питания сервера", "системщики", ilshat));
-            tasks.Add(new WorkTask(3, "Модуль отчётов", "Разработать модуль отчётов для бухгалтерии", "разработчики", lyaysan));
-            tasks.Add(new WorkTask(4, "Исправление ошибки", "Устранить ошибку в программе расчёта зарплаты", "разработчики", sergey));
-            tasks.Add(new WorkTask(5, "План работ", "Составить план работ отдела на неделю", "начальство", ilham));
-            tasks.Add(new WorkTask(6, "Проверка отчёта", "Проверить отчёт по автоматизации", "начальство", timur));
+            tasks.Add(new WorkTask(1, "Настройка сети", "системщики", ivanych));
+            tasks.Add(new WorkTask(2, "Ремонт сервера", "системщики", ilshat));
+            tasks.Add(new WorkTask(3, "Модуль отчетов", "разработчики", lyaysan));
+            tasks.Add(new WorkTask(4, "Исправление ошибки", "разработчики", sergey));
+            tasks.Add(new WorkTask(5, "План работ", "начальство", ilham));
+            tasks.Add(new WorkTask(6, "Проверка отчёта", "начальство", timur));
 
             int systemsIndex = 0;
             int developersIndex = 0;
             int managementIndex = 0;
 
-            Console.WriteLine("Действия пользователя: не требуются.");
-            Console.WriteLine();
 
             foreach (WorkTask task in tasks)
             {
@@ -126,8 +122,7 @@ namespace Dz7
                     managementIndex++;
                 }
 
-                Console.WriteLine("Задача №" + task.Number);
-                Console.WriteLine("Описание: " + task.Description);
+                Console.WriteLine("Задача " + task.Number);
                 Console.WriteLine("От " + task.Assigner.Name + " даётся задача «" + task.Title + "» " + assignee.Name + ".");
 
                 bool takes = false;
@@ -141,11 +136,11 @@ namespace Dz7
 
                 if (takes)
                 {
-                    Console.WriteLine(assignee.Name + " задачу берет.");
+                    Console.WriteLine(assignee.Name + " задачу берет");
                 }
                 else
                 {
-                    Console.WriteLine(assignee.Name + " задачу не берет.");
+                    Console.WriteLine(assignee.Name + " задачу не берет");
                 }
 
                 Console.WriteLine();
